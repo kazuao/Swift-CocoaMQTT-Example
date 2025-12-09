@@ -8,15 +8,6 @@
 import Foundation
 import CocoaMQTT
 
-        case invalidField(String)
-    }
-
-    static func load() throws -> BrokerConfig {
-        guard let path = Bundle.main.path(forResource: "Config", ofType: "plist"),
-              let dict = NSDictionary(contentsOfFile: path) as? [String: Any] else {
-            throw Error.missingPlist
-        }
-
 enum ConnectionState: Equatable {
     case disconnected
     case connecting
