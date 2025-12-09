@@ -36,6 +36,11 @@ final class MQTTViewModel: ObservableObject {
     private var config: BrokerConfig?
     private var cancellables = Set<AnyCancellable>()
 
+    init() {
+        bindService()
+        loadConfig()
+    }
+
     func connect() {
         guard let config else {
             lastError = "Config.plist が読み込めませんでした"
@@ -81,11 +86,15 @@ final class MQTTViewModel: ObservableObject {
     }
 
     private func loadConfig() {
-        do {
-            config = try BrokerConfig.load()
-        } catch {
-            lastError = "Config.plist の読み込みに失敗しました: \(error)"
-            statusText = "設定エラー"
+        Task { [weak self] in
+            guard let self else { return }
+            do {
+                let config = try await service.load()
+                self.config = config
+            } catch {
+                self.lastError = "Config.plist の読み込みに失敗しました: \(error)"
+                self.statusText = "設定エラー"
+            }
         }
     }
 }

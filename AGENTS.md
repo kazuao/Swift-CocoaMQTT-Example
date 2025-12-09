@@ -1,5 +1,8 @@
 # Repository Guidelines
 
+## Common
+- 英語で考え、日本語で回答して
+
 ## Project Structure & Module Organization
 - App code lives in `Example CocoaMQTT/` with SwiftUI entrypoint `Example_CocoaMQTTApp.swift`, UI in `ContentView.swift`, and MQTT-related scaffolding in `MQTTService.swift` and `MQTTViewModel.swift`.
 - Shared resources are in `Assets.xcassets`; broker configuration defaults are in `Config.plist` (keep secrets out of version control).

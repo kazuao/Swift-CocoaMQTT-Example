@@ -8,14 +8,6 @@
 import Foundation
 import CocoaMQTT
 
-struct BrokerConfig {
-    let host: String
-    let port: UInt16
-    let clientId: String
-    let topicBase: String
-
-    enum Error: Swift.Error {
-        case missingPlist
         case invalidField(String)
     }
 
@@ -25,23 +17,6 @@ struct BrokerConfig {
             throw Error.missingPlist
         }
 
-        guard let host = (dict["host"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !host.isEmpty else {
-            throw Error.invalidField("host")
-        }
-
-        let topicBase = (dict["topic"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let rawPort = (dict["port"] as? String) ?? "1883"
-        guard let port = UInt16(rawPort) else {
-            throw Error.invalidField("port")
-        }
-
-        let providedClientId = (dict["clientId"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let clientId = providedClientId.isEmpty ? "ExampleMQTT-\(UUID().uuidString.prefix(8))" : providedClientId
-
-        return BrokerConfig(host: host, port: port, clientId: clientId, topicBase: topicBase)
-    }
-}
-
 enum ConnectionState: Equatable {
     case disconnected
     case connecting
@@ -49,6 +24,7 @@ enum ConnectionState: Equatable {
     case error(String)
 }
 
+@MainActor
 final class MQTTService: NSObject {
     var onMessage: ((String, String) -> Void)?
     var onStateChange: ((ConnectionState) -> Void)?
@@ -57,6 +33,15 @@ final class MQTTService: NSObject {
     private var config: BrokerConfig?
     private let reconnectMin: TimeInterval = 2
     private var didSubscribeEcho = false
+
+    func load() async throws -> BrokerConfig {
+        let config = try await Task.detached(priority: .background) {
+            try await BrokerConfig.load()
+        }.value
+
+        self.config = config
+        return config
+    }
 
     func connect(with config: BrokerConfig) {
         self.config = config
@@ -117,14 +102,14 @@ final class MQTTService: NSObject {
     }
 
     private func notifyState(_ state: ConnectionState) {
-        DispatchQueue.main.async { [weak self] in
+        Task { @MainActor [weak self] in
             guard self != nil else { return }
             self?.onStateChange?(state)
         }
     }
 
     private func notifyMessage(topic: String, payload: String) {
-        DispatchQueue.main.async { [weak self] in
+        Task { @MainActor [weak self] in
             guard self != nil else { return }
             self?.onMessage?(topic, payload)
         }
