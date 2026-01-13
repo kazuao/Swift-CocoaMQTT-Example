@@ -7,12 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0E82010F2F15D63C007AF8C0 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 0E82010E2F15D63C007AF8C0 /* README.md */; };
 		0ECC1A3A2EE7C6A900034A2E /* CocoaMQTT in Frameworks */ = {isa = PBXBuildFile; productRef = 0ECC1A392EE7C6A900034A2E /* CocoaMQTT */; };
 		0ECC1A482EE7C8E300034A2E /* AGENTS.md in Resources */ = {isa = PBXBuildFile; fileRef = 0ECC1A472EE7C8E300034A2E /* AGENTS.md */; };
 		0ECC1A4E2EE7CB3800034A2E /* todo.md in Resources */ = {isa = PBXBuildFile; fileRef = 0ECC1A4C2EE7CB3800034A2E /* todo.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0E82010E2F15D63C007AF8C0 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		0ECC1A2A2EE7C62400034A2E /* Example CocoaMQTT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Example CocoaMQTT.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0ECC1A472EE7C8E300034A2E /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
 		0ECC1A4C2EE7CB3800034A2E /* todo.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = todo.md; sourceTree = "<group>"; };
@@ -41,6 +43,7 @@
 		0ECC1A212EE7C62400034A2E = {
 			isa = PBXGroup;
 			children = (
+				0E82010E2F15D63C007AF8C0 /* README.md */,
 				0ECC1A4D2EE7CB3800034A2E /* docs */,
 				0ECC1A2C2EE7C62400034A2E /* Example CocoaMQTT */,
 				0ECC1A2B2EE7C62400034A2E /* Products */,
@@ -98,7 +101,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2600;
-				LastUpgradeCheck = 2600;
+				LastUpgradeCheck = 2620;
 				TargetAttributes = {
 					0ECC1A292EE7C62400034A2E = {
 						CreatedOnToolsVersion = 26.0.1;
@@ -134,6 +137,7 @@
 			files = (
 				0ECC1A4E2EE7CB3800034A2E /* todo.md in Resources */,
 				0ECC1A482EE7C8E300034A2E /* AGENTS.md in Resources */,
+				0E82010F2F15D63C007AF8C0 /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -184,6 +188,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -206,6 +211,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -245,6 +251,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -260,6 +267,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
@@ -271,6 +279,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -315,6 +324,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;

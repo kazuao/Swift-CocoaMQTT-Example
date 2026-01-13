@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>host</key>
-	<string></string>
+	<string>192.168.50.106</string>
 	<key>clientId</key>
 	<string>demo-mqtt-client</string>
 	<key>topic</key>

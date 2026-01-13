@@ -111,6 +111,7 @@ final class MQTTService: NSObject {
     }
 }
 
+// NOTE: メインスレッドでは返らない
 extension MQTTService: CocoaMQTTDelegate {
     func mqtt(_ mqtt: CocoaMQTT, didStateChangeTo state: CocoaMQTTConnState) {
         switch state {
